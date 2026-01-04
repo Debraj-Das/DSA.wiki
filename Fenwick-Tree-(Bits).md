@@ -1,5 +1,6 @@
 # base implementations of Fenwick tree in c++
 
+**one base indexing**
 ```cpp
  vector<int> bit;
 
