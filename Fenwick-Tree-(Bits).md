@@ -6,7 +6,7 @@
 
  // Standard BIT Update: Adds val to index idx
  void update(int idx, int val) {
-     for (; idx < (int)bit.size(); idx += idx & -idx)
+     for (; idx <= n; idx += idx & -idx)
          bit[idx] += val;
  }
 
