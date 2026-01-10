@@ -1,21 +1,30 @@
 # base implementations of Fenwick tree in c++
 
 **one base indexing**
+
+## init the bit
 ```cpp
- vector<int> bit;
+vector<int> bit;
 
- // Standard BIT Update: Adds val to index idx
- void update(int idx, int val) {
-     for (; idx <= n; idx += idx & -idx)
-         bit[idx] += val;
+void init(int n){
+    bit.assign(n+1, 0);
+}
+```
+
+## update the id indexs: Adds val to index id
+```cpp
+ void update(int id, int val) {
+     for (; id <= n; id += id & -id)
+         bit[id] += val;
  }
+```
 
- // Standard BIT Query: Returns sum from 1 to idx
+## query the bit: Returns sum from 1 to id
+```cpp
  int query(int idx) {
      int sum = 0;
-     for (; idx > 0; idx -= idx & -idx)
-         sum += bit[idx];
+     for (; id > 0; id -= id & -id)
+         sum += bit[id];
      return sum;
  }
-
 ```
