@@ -1,5 +1,6 @@
-## range sum with point update template
+# range sum with point update template
 
+## Initiated tree: *zero based index*
 ```cpp
 const int N = 100010;
 long long t[4 * N];
@@ -17,6 +18,10 @@ void build(int id, int l, int r, vector<int> &ar) {
    t[id] = t[2 * id] + t[2 * id + 1];
 }
 
+```
+
+## Update the pos: change the value of pos to val
+```cpp
 void update(int id, int l, int r, int pos, int val) {
    if (pos < l or pos > r) return;
    if (l == r) {
@@ -30,7 +35,10 @@ void update(int id, int l, int r, int pos, int val) {
    // merge logic
    t[id] = t[2 * id] + t[2 * id + 1];
 }
+```
 
+## query the value of array to lq to rq (included)
+```cpp
 int query(int id, int l, int r, int lq, int rq) {
    if (lq > r or rq < l) return 0;  // no range value, for sum I take as 0
    if (lq <= l and r <= rq) return t[id];  // whole range into answer;
