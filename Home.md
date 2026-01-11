@@ -7,3 +7,9 @@ Welcome to the DSA wiki!
 
 ## My definitions of Competitive programming
 Competitive Programming is the art of writing code instructions that produce the correct output for every input, while staying within the computer's time and memory limits.
+
+# How to mastery the competitive programming field
+- [ ] Valid Environment
+- [ ] Repeated Experiences
+- [ ] Timely Feedback
+- [ ] Challenging Myself for improving the Skill to boundary...
