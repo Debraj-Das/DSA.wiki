@@ -9,6 +9,6 @@
 7. Fast with modulo exponential calculations
 8. sieve theorem and it's derivative
 9. divisor count, sum, and product calculations
-10. Next prime number ($n \le 10^{12}$)
+10. Next prime number ($n \le 10^{12}$) (two consecutive prime number different is $\le 540$)
 11. Different method to calculating binomial exponential
-12. Derangement of permutations ($D_n = (n+1)*(D_{n-1} + D_{n-2})$)
+12. Derangement of permutations ($D_n = (n-1)*(D_{n-1} + D_{n-2})$)
