@@ -1,6 +1,6 @@
 # Importance topics
 
-1. Burnside's Lemma
+1. Burnside's Lemma (rotating pebbles)
 2. Strick and ball combinations ($c^{n+m-1}_{m}$)
 3. Reflections theory (Catalan number) $C_{n}$
 4. calculating the Permutations arrange orders ($k_{th}$)
