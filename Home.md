@@ -76,3 +76,11 @@ c++ -Wall -Wconversion -Wfatal-errors -g -std=c++17 -DLOCAL
 - `-std=c++17` for use standard c++ 17 usage
 
  
+# All Subset of set
+
+```cpp
+for(int subset = set ; subset ; subset = (subset-1)&set){
+    // bit representations of set
+}
+
+``` 
