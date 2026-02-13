@@ -15,6 +15,12 @@ Competitive Programming is the art of writing code instructions that produce the
 - [ ] Challenging Myself for improving the Skill to boundary...
 
 
+# find the all the subset of a set
+```cpp
+for(int subset = set; subset; subset = (subset-1)&set){
+      // code
+}
+
 # Template for C++
 
 ```cpp
