@@ -3,10 +3,10 @@
 - SC $O(N)$
 - Offline Range Queries
 - No need Associative Operations
-- Need push_front, push_back, pop_front, pop_back operations
+- Need Support push_front, push_back, pop_front, pop_back operations
 
 ```cpp
-constexpr int block_size = 1000;
+constexpr int block_size = 1000; // block size of Mo's algorithm
 
 vector<ll> ar;
 
