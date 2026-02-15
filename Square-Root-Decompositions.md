@@ -8,53 +8,39 @@
 - Also we can update Range using lazy value
 
 ```cpp
-int bsqrt(int n){
-	int l = 0, r = n, ans = n+1;
-	while(l <= r){
-		int mid = l + (r-l)/2;
-		if(1ll*mid*mid >= n){
-			ans =mid;
-			r = mid-1;
-		}else {
-			l = mid+1;
-		}
-	}
-	return ans;
-}
+void solve() {
+    int n, q;
+    cin >> n >> q;
 
-void solve() { 
-	int n, q;
-	cin>>n>>q;
+    vector<int> ar(n);
+    for (int &e : ar) cin >> e;
 
-	vector<int> ar(n);
-	for(int &e: ar) cin>>e;
+    const int block = 450; // n <= 2*10^5
+    vector<ll> sq((n - 1 + block) / block, 0);
+    for (int i = 0; i < n; i++) {
+        sq[i / block] += ar[i];
+    }
 
-	const int block = bsqrt(n);
-	vector<ll> sq((n-1+block)/block, 0);
-	for(int i = 0 ;i < n ; i++){
-		sq[i/block] += ar[i];
-	}
+    int l, r;
+    while (q--) {
+        cin >> l >> r;
+        l--, r--;
+        ll ans = 0;
+		
+        int c_l = l / block, c_r = r / block;
+        if (c_l == c_r)
+            for (int i = l; i <= r; ++i) ans += ar[i];
+        else {
+            for (int i = l, end = (c_l + 1) * block - 1; i <= end; ++i)
+                ans += ar[i];
+            for (int i = c_l + 1; i <= c_r - 1; ++i) ans += sq[i];
+            for (int i = c_r * block; i <= r; ++i)  ans+= ar[i];
+        }
+        cout << ans << el;
+    }
 
-
-	int l ,r;
-	while(q--){
-		cin>>l>>r;
-		l--, r--;
-		ll ans = 0;
-		for(int i = l ; i <= r;){
-			if(i%block == 0 and (i+block-1) <= r){
-				ans += sq[i/block];
-				i += block;
-			}else{
-				ans += ar[i];
-				i++;
-			}
-		}
-		cout<<ans<<el;
-	}
-
-    
     return;
 }
+
 
 ```
