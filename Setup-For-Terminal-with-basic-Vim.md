@@ -96,3 +96,5 @@ nnoremap <silent> <Leader>i :w <CR>:!~/Desktop/DSA/CPSetup/config/clang-format.e
 
 
 ```
+
+***If you did not Known the vim than I suggest you use CPEditor which setting present in my reprojectory***
