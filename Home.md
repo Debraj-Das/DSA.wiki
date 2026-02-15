@@ -20,6 +20,7 @@ Competitive Programming is the art of writing code instructions that produce the
 for(int subset = set; subset; subset = (subset-1)&set){
       // code
 }
+```
 
 # Template for C++
 
