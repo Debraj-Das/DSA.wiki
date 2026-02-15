@@ -2,6 +2,8 @@
 - TC $O((Q+N)*\sqrt{N})$
 - SC $O(N)$
 - Offline Range Queries
+- No need Associative Operations
+- Need push_front, push_back, pop_front, pop_back operations
 
 ```cpp
 constexpr int block_size = 1000;
