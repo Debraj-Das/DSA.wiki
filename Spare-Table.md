@@ -1,8 +1,9 @@
 # Basic Overview on Spare Table
 
-- Support Operations: min, max, gcd
+- Support Operations: min, max, GCD
 - Build TC $O(n*\log(n)) $
 - Query TC $O(n) $
+- No Update in Array Element (size of Array: n)
 
 ```cpp
 void solve() { 
