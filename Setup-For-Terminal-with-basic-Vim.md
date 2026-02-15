@@ -29,6 +29,7 @@ filetype indent on
 set smartindent         " even better autoindent (e.g. add indent after '{')
 set nobackup
 set nowritebackup
+set backspace=indent,eol,start
 
 if has("autocmd")
     autocmd BufReadPre COMMIT_EDITMSG,MERGE_MSG,git-rebase-todo setlocal fileencoding=utf-8
