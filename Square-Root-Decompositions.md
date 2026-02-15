@@ -1,5 +1,5 @@
 # Square Root Decompositions
-- For $n <= 10^5$ , block = 320 and $n <= 2*10^5$ , block = 450
+- For $n \le 10^5$ , block = 320 and $n \le 2*10^5$ , block = 450
 - Operations need to Associative
 - no need to Remove Operations
 - We can store the complex data structure for every block wise
