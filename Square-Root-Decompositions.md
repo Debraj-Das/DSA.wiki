@@ -1,4 +1,11 @@
 # Square Root Decompositions
+- For n <= 10^5 , block = 320 and n <= 2*10^5 , block = 450
+- Operations need to Associative
+- no need to Remove Operations
+- We can store the complex data structure for every block wise
+- Also We can update the points in $O(\sqrt{n})$ time complexity for every update
+- Range Query in $O(\sqrt{n})$ TC for every query
+- Also we can update Range using lazy value
 
 ```cpp
 int bsqrt(int n){
@@ -23,7 +30,7 @@ void solve() {
 	for(int &e: ar) cin>>e;
 
 	const int block = bsqrt(n);
-	vector<ll> sq(block, 0);
+	vector<ll> sq((n-1+block)/block, 0);
 	for(int i = 0 ;i < n ; i++){
 		sq[i/block] += ar[i];
 	}
