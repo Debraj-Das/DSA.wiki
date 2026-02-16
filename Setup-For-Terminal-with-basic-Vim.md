@@ -71,7 +71,7 @@ nnoremap <Leader>n :tabnew <CR>
 map <Leader>j <esc>:tabprevious <CR>
 map <Leader>k <esc>:tabnext <CR>
 nnoremap <leader>h :set hlsearch!<CR>
-inoremap <C-backspace> <esc>"_diwi
+inoremap <C-backspace> <C-w>
 
 nnoremap <C-Down> :m+1<CR>
 nnoremap <C-Up> :m-2<CR>
@@ -94,8 +94,6 @@ autocmd BufNewFile *.cpp 0r ~/Desktop/DSA/CPSetup/Main_Boiler_Template.cpp
 
 "---- formatting keybinding ----"
 nnoremap <silent> <Leader>i :w <CR>:!~/Desktop/DSA/CPSetup/config/clang-format.exe -i  -style=file --fallback-style=Google *.cpp <CR>
-
-
 ```
 
 ***If you did not Known the vim than I suggest you use CPEditor which setting present in my reprojectory***
