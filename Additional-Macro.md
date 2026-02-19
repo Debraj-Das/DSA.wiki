@@ -1,4 +1,4 @@
-# Here some common use Macro list
+# Here Macro list I used
 
 ```cpp
 template <class T>
@@ -18,8 +18,9 @@ using pq = priority_queue<T>;
 
 template <class T> 
 using pqg = priority_queue<T, vector<T>, greater<T>>;
+```
 
-# I use some of common Macro, which list in below
+# Details Discuss on those macro
 
 - max value of given data type
 ```cpp
