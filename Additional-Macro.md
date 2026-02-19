@@ -53,12 +53,11 @@ const long double pi = acos(-1.0);
 
 - Some typedef with template for Data type
 ```cpp
+// Max Heap
 template <class T> 
 using pq = priority_queue<T>;
 
+// Min Heap
 template <class T> 
 using pqg = priority_queue<T, vector<T>, greater<T>>;
-```
-
-
 ```
