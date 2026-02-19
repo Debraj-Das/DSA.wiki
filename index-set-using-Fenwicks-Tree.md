@@ -50,7 +50,7 @@ struct iset {
             return -1;
         }
 		int p = 0, sum = 0;
-		for(int i = (1<<31); i > 0; i >>= 1){
+		for(int i = (1<<30); i > 0; i >>= 1){
 			int np = p + i;
 			if(np <= n and sum + tr[np] < id){
 				p = np;
