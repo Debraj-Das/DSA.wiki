@@ -52,6 +52,49 @@ int main() {
 
 ```
 
-## For l = 0, r = 10 , pts = 1000, the output image
+- For l = 0, r = 10 , pts = 1000, the output image
 <img width="640" height="480" alt="image" src="https://github.com/user-attachments/assets/814b4f89-ec6f-4f50-bdbb-6f1dc0db5662" />
 
+## Plot a standard Function, we can draw directly
+```cpp
+#include <iostream>
+#include <string>
+#include <cstdio> // For popen
+
+using namespace std;
+
+void plot_std(const double l, const double r, const string func){
+    // Open a pipe to the gnuplot executable.
+    // "-persistent" keeps the plot window open after the C++ program exits.
+    FILE *gnuplotPipe = popen("gnuplot -persistent", "w");
+
+    if (!gnuplotPipe) {
+        std::cerr << "Error opening Gnuplot pipe!" << std::endl;
+        return ;
+    }
+
+    // Send commands to Gnuplot
+    // Note the '\n' at the end of each command is crucial
+    fprintf(gnuplotPipe, "set title 'Sample Plot: y = %s'\n", func.c_str());
+    fprintf(gnuplotPipe, "set xlabel 'x-axis'\n");
+    fprintf(gnuplotPipe, "set ylabel 'y-axis'\n");
+    fprintf(gnuplotPipe, "set grid\n");
+	fprintf(gnuplotPipe, "set zeroaxis\n");
+	fprintf(gnuplotPipe, "set xrange [%f:%f]\n", l, r);
+
+    // Plot a function directly using Gnuplot's capabilities
+    fprintf(gnuplotPipe, "plot %s with lines title '%s'\n", func.c_str(), func.c_str());
+
+    fflush(gnuplotPipe); // Flush the buffer to send commands
+    pclose(gnuplotPipe); // Close the pipe
+}
+
+int main() {
+	plot_std(0, 20, "cos(x)");
+
+    return 0;
+}
+
+```
+- output Curve
+<img width="640" height="480" alt="image" src="https://github.com/user-attachments/assets/2aff3216-a5cf-465a-a683-dc4c6146e5fb" />
