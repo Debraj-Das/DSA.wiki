@@ -51,3 +51,6 @@ int main() {
 
 ```
 
+## For l = 0, r = 10 , pts = 1000, the output image
+<img width="640" height="480" alt="image" src="https://github.com/user-attachments/assets/814b4f89-ec6f-4f50-bdbb-6f1dc0db5662" />
+
