@@ -28,4 +28,24 @@ int msb = (sizeof(n)*CHAR_BIT - __builtin_clz(n); // n : int datatype
 int lsb = __builtin_ctz(n); // n: int datatype
 ```
 
-
+## Set Representations using bit of int or long long
+- In `int set` variable, $i_th$ bit is one then element of $i_th$ present else $i_th$ element absent.
+- n elements all subset and subset == 0 is means no element present so it is $\Phi$
+```cpp
+for(int subset = 0 ; subset < (1<<n) ; subset++){
+    // subset is subset of n element set
+    for(int i = 0 ; i < n ; i++){
+        if((subset>>i)&1){
+            // i_th element present in that subset and can be use according our need
+        }else{
+           // i_th element absent in that subset and can be use this information according our need
+        }
+    }
+}
+```
+- Also we can iterated over all nonempty subset of given set
+```cpp
+for (int subset = set ; subset; subset = (subset-1)&set){
+    // subset of set variable
+}
+```
