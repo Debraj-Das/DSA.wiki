@@ -29,7 +29,7 @@ int lsb = __builtin_ctz(n); // n: int datatype
 ```
 
 ## Set Representations using bit of int or long long
-- In `int set` variable, $i_th$ bit is one then element of $i_th$ present else $i_th$ element absent.
+- In `int set` variable, $i_th$ bit is one then element of $i_{th}$ present else $i_{th}$ element absent.
 - n elements all subset and subset == 0 is means no element present so it is $\Phi$
 ```cpp
 for(int subset = 0 ; subset < (1<<n) ; subset++){
