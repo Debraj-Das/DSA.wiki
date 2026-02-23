@@ -2,7 +2,7 @@
 - In C++, there are default basic Graph using popen function (library `<cstdio>`) also it present in `<bits/stdc++.h>`
 
 ```cpp
-void plot_range(const double l, const double r, const int pts,
+void plot_range(const double l, const double r, const size_t pts,
                 const function<double(double)> func, const string title) {
 
     FILE *gnuplotPipe = popen("gnuplot -persistent", "w");
