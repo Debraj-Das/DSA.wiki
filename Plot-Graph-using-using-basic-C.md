@@ -1,4 +1,5 @@
-# In C++, there are default basic Graph Plot System Present
+# Plot Graph of any functions using Standard C++
+- In C++, there are default basic Graph using popen function (library `<cstdio>`) also it present in `<bits/stdc++.h>`
 
 ```cpp
 void plot_range(const double l, const double r, const int pts,
