@@ -49,3 +49,9 @@ for (int subset = set ; subset; subset = (subset-1)&set){
     // subset of set variable
 }
 ```
+- $i_{th}$ bit set, remove, toggle
+```cpp
+n = (n|(1<<i)); // set i_th bit
+n = (n&(~(1<<i))); // remove i_th bit
+n = (n^(1<<i)); // toggle i_th bit
+```
