@@ -55,3 +55,22 @@ n = (n|(1<<i)); // set i_th bit
 n = (n&(~(1<<i))); // remove i_th bit
 n = (n^(1<<i)); // toggle i_th bit
 ```
+- Set Operations in bitwise
+    - Union: `a|b`
+    - Intersections: `a&b`
+    - complement: `~a`
+    - different: `a&(~b)`
+
+# Algorithm using Bits
+
+## Bits wise Operations and Merge bits wise result according their present
+- n element array, pair wise xor, and, or operations result sum
+
+
+## MST and LST according choice For Greedy Options
+- Need to finding problem
+
+
+
+## Bit Dynamic Programming using set representations of bits
+- For Given Elevator which maximum capacity is W and there are n people to use it and also given their weight, we need to find the minimum number of rides to completed the work. (Bit dynamic programming $O(n*2^n))
