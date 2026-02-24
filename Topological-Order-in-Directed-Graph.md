@@ -52,5 +52,49 @@ void solve() {
 ```
 - Using modified Depth-First Search(DFS)
 ```cpp
- 
+ bool dfs(int u, vector<vector<int>> &gr, vector<int> &vis, vector<int> &order){
+	vis[u] = 1;
+	for(int v: gr[u]){
+		if(vis[v] == 1) return false;
+		if(vis[v] == 2) continue;
+		if(!dfs(v, gr, vis, order)){
+			return false;
+		}
+	}
+
+	order.push_back(u);
+	vis[u] = 2;
+	return true;
+}
+
+void solve() {
+	int n, m;
+	cin>>n>>m;
+
+	vector<vector<int>> gr(n+1);
+	for(int i = 0 , u, v; i < m ; i++){
+		cin>>u>>v;
+		gr[u].push_back(v);
+	}
+
+	vector<int> vis(n+1, 0);
+	vector<int> order;
+
+	for(int i = 1; i <= n ; i++){
+		if(vis[i]) continue;
+		if(!dfs(i, gr, vis, order)){
+			cout<<"Cycle Present in Graph, so topological ordering not possible";
+			return;
+		}
+	}
+
+	reverse(order.begin(), order.end());
+
+	for(int &u: order){
+		cout<<u<<' ';
+	}
+
+    return;
+}
+
 ```
