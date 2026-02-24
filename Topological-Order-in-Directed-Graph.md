@@ -50,6 +50,9 @@ void solve() {
 }
 
 ```
+
+> For get lexicographical order in Topological ordering use `priority_queue<int, vector<int>, greater<int>>` means `Min Heap` instead of `queue` data structure to zero in degree nodes
+
 - Using modified Depth-First Search(DFS)
 ```cpp
  bool dfs(int u, vector<vector<int>> &gr, vector<int> &vis, vector<int> &order){
@@ -88,6 +91,7 @@ void solve() {
 		}
 	}
 
+        // we get the order in reverse order after dfs
 	reverse(order.begin(), order.end());
 
 	for(int &u: order){
