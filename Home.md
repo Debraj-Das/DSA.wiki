@@ -58,7 +58,7 @@ void solve(){
 ```
 
 # Complied Command for C++
-```sh
+```bash
 c++ -Wall -Wconversion -Wfatal-errors -g -std=c++17 -DLOCAL
 ```
 - if g++ support `-fsanitize=undefined,address` this, then you can add it. it is for debugging memory related errors
