@@ -78,7 +78,8 @@ void solve() {
 
 ```cpp
 vector<vector<int>> manacher(const string &s) {
-
+    if (s.empty())
+        return {{}, {}};
     string t = "@";
     for (auto c : s) {
         t += string("#") + c;
@@ -86,10 +87,12 @@ vector<vector<int>> manacher(const string &s) {
     t += "#$";
 
     const int n = t.size();
-    vector<int> p(n);
-    for (int i = 1, l = 0, r = 1; i <= n; i++) {
-        p[i] = min(r - i, p[l + (r - i)]);
-        while (t[i - p[i]] == t[i + p[i]]) {
+    vector<int> p(n, 0);
+    for (int i = 1, l = 0, r = 0; i < n-1; i++) {
+        if (i < r) {
+            p[i] = min(r - i, p[l + (r - i)]);
+        }
+        while (t[i - p[i] - 1] == t[i + p[i] + 1]) {
             p[i]++;
         }
 
@@ -97,14 +100,13 @@ vector<vector<int>> manacher(const string &s) {
             l = i - p[i];
             r = i + p[i];
         }
-        p[i]--;
     }
 
     const int N = s.size();
-    vector<vector<int>> ans(2, vector<int>(N));
+    vector<vector<int>> ans(2, vector<int>(N, 0));
     for (int i = 0; i < N; i++) {
         // in index calculation, 2 is extra due to "@#" at the starting point
-        ans[0][i] = p[2 * i + 2]; // odd 
+        ans[0][i] = p[2 * i + 2]; // odd
         ans[1][i] = p[2 * i + 3]; // even
     }
 
