@@ -100,11 +100,8 @@ vector<vector<int>> manacher(const string &s) {
         p[i]--;
     }
 
-    vector<vector<int>> ans(2);
-
     const int N = s.size();
-    ans[0].resize(N);
-    ans[1].resize((N > 1) ? N - 1 : 0);
+    vector<vector<int>> ans(2, vector<int>(N));
     for (int i = 0; i < N; i++) {
         // in index calculation, 2 is extra due to "@#" at the starting point
         ans[0][i] = p[2 * i + 2]; // odd 
