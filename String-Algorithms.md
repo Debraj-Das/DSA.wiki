@@ -66,6 +66,77 @@ void solve() {
 ```
 
 - *test case*
-- input: abacabab
+- input: `abacabab`
 - lps array: 0 0 1 0 1 2 3 2
 
+# Manachar Algorithm to find the longest Palindrome
+- Manachar Algorithm is very efficient algorithm O(n)
+- It has two vector $d_{odd}$ and $d_{even}$ and both zero base index
+- $d_{odd}$ is odd length palindrome with $d_{odd}[i]$ = $i_{th}$ centre palindrome maximum length
+- $d_{even}$ is even length palindrome with $d_{even}[i]$ = $i_{th}$ and $(i+1)_{th}$ mid centre palindrome maximum length
+- My *implementations* below
+
+```cpp
+vector<vector<int>> manacher(const string &s) {
+
+    string t = "@";
+    for (auto c : s) {
+        t += string("#") + c;
+    }
+    t += "#$";
+
+    const int n = t.size();
+    vector<int> p(n);
+    for (int i = 1, l = 0, r = 1; i <= n; i++) {
+        p[i] = min(r - i, p[l + (r - i)]);
+        while (t[i - p[i]] == t[i + p[i]]) {
+            p[i]++;
+        }
+
+        if (i + p[i] > r) {
+            l = i - p[i];
+            r = i + p[i];
+        }
+        p[i]--;
+    }
+
+    vector<vector<int>> ans(2);
+
+    const int N = s.size();
+    ans[0].resize(N);
+    ans[1].resize((N > 1) ? N - 1 : 0);
+    for (int i = 0; i < N; i++) {
+        // in index calculation, 2 is extra due to "@#" at the starting point
+        ans[0][i] = p[2 * i + 2]; // odd 
+        ans[1][i] = p[2 * i + 3]; // even
+    }
+
+    return ans;
+}
+```
+- *Use case*
+```cpp
+void solve() {
+    string s;
+    cin >> s;
+
+    vector<vector<int>> ans = manacher(s);
+
+    cout << "Odd manacher vector: " << el;
+    for (size_t i = 0; i < s.size(); i++) {
+        cout << i << " : " << ans[0][i] << el;
+    }
+
+    cout << "even manacher vector: " << el;
+    for (size_t i = 0; i < s.size(); i++) {
+        cout << i << " : " << ans[1][i] << el;
+    }
+
+    return;
+}
+```
+
+- *test case*
+- input: `abcbcba`
+- $d_{odd}$ = [1,1,3,7,3,1,1]
+- $d_{even}$ = [0,0,0,0,0,0,0]
