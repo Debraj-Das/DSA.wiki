@@ -64,3 +64,8 @@ void solve() {
     return;
 }
 ```
+
+- *test case*
+- input: abacabab
+- lps array: 0 0 1 0 1 2 3 2
+
