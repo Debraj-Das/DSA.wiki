@@ -33,7 +33,8 @@ void solve() {
 
 # Pattern Matching: KMP Algorithm
 - lps array: vector<int>(n+1,-1). Default all lps value -1
-- lps[i] : s[0 1 ... i] longest proper suffix which is also a prefix. proper means suffix != s[0 1 ... i]
+- lps[i] : length of longest proper suffix which is equal to prefix in s[0,1,...,i] sub-string.
+- *proper* means $i_{th}$ not include in prefix
 - lsp is index base 1 and s is index base 0, size of s is n
 
 ```cpp
