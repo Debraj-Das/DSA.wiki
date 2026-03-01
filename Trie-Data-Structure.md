@@ -116,7 +116,7 @@ void solve() {
 ```
 
 - Test case
-- input: first line test case, second line query number, 1: insert, 2: erase, 3: find -> return true/false
+- input: first line test case, second line query number, 1: insert, 2: erase, 3: find $\Rightarrow$ return true/false
 ```txt
 1
 8
