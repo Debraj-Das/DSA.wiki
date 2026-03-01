@@ -31,7 +31,7 @@ void solve() {
 }
 ```
 
-# Pattern Matching: KMP Algorithm
+# KMP Algorithm : Pattern Matching
 - lps array: vector<int>(n+1,-1). Default all lps value -1
 - lps[i] : length of longest proper suffix which is equal to prefix in s[0,1,...,i] sub-string.
 - *proper* means $i_{th}$ not include in prefix
@@ -68,7 +68,47 @@ void solve() {
 
 - *test case*
 - input: `abacabab`
-- lps array: 0 0 1 0 1 2 3 2
+- lps array: `[0, 0, 1, 0, 1, 2, 3, 2]`
+
+# Z-Algorithm : Pattern Matching
+- z array : vector<int>(n, 0) default, 0 based index, n : size of s (given string)
+- z[0] = 0 default.
+- z[i] = k : max k for s[0,1,...,k-1] == s[i,i+1,...,i+k-1]
+
+```cpp
+vector<int> z_algorithm(string s) {
+    const int n = s.size();
+    vector<int> z(n, 0);
+    for (int i = 1, l = 0, r = 0; i < n; i++) {
+        if (i <= r)
+            z[i] = min(r - i + 1, z[i - l]);
+        while (i + z[i] < n && s[z[i]] == s[i + z[i]])
+            ++z[i];
+        if (i + z[i] - 1 > r)
+            l = i, r = i + z[i] - 1;
+    }
+
+    return z;
+}
+```
+- *use case*
+```cpp
+void solve() {
+    string s;
+    cin >> s;
+
+    vector<int> ans = z_algorithm(s);
+    for (size_t i = 0; i < s.size(); i++) {
+        cout << ans[i] << sp;
+    }
+
+    return;
+}
+```
+- *test case*
+- input: `abacabab`
+- z array: `[0, 0, 1, 0, 3, 0, 2, 0]`
+
 
 # Manachar Algorithm to find the longest Palindrome
 - Manachar Algorithm is very efficient algorithm O(n)
@@ -138,5 +178,5 @@ void solve() {
 
 - *test case*
 - input: `abcbcba`
-- $d_{odd}$ = [1,1,3,7,3,1,1]
-- $d_{even}$ = [0,0,0,0,0,0,0]
+- $d_{odd}$ = `[1,1,3,7,3,1,1]`
+- $d_{even}$ = `[0,0,0,0,0,0,0]`
