@@ -46,3 +46,42 @@ void solve() {
     return;
 }
 ```
+- Another Example: [company Queries II](https://cses.fi/problemset/task/1688)
+
+## Binary Lifting on Successor Graph
+- In this type graph, the out-degree of each node is 1, i.e., exactly one edge starts at each node
+- Successor graphs are sometimes called functional graphs
+- [Plant Queries I](https://cses.fi/problemset/task/1750)
+
+```cpp
+void solve() {
+    int n, q;
+    cin >> n >> q;
+ 
+    const int N = 31;
+    vector<vector<int>> suc(N, vector<int>(n + 1));
+    for (int i = 1; i <= n; i++) {
+        cin >> suc[0][i];
+    }
+ 
+    for (int i = 1; i < N; i++) {
+        for (int j = 1; j <= n; j++) {
+            suc[i][j] = suc[i - 1][suc[i - 1][j]];
+        }
+    }
+ 
+    int x, k;
+    while (q--) {
+        cin >> x >> k;
+        for (int i = N - 1; i >= 0; i--) {
+            if (k & (1 << i)) {
+                x = suc[i][x];
+            }
+        }
+        cout << x << el;
+    }
+ 
+    return;
+}
+```
+- Another Example: [Plant Queries II](https://cses.fi/problemset/task/1160)
