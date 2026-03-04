@@ -38,8 +38,8 @@ void func(int a, int b, int &x, int &y){
 - how to use it, 
 - $X = x*k$
 - $Y = y*k$
-- $X = (X+b) , Y = (Y-a)$
-- $X = (X-b) , Y = (Y+a)$
+- $X = (X+b/g) , Y = (Y-a/g)$
+- $X = (X-b/g) , Y = (Y+a/g)$
 ```cpp
 void solve() {
 	int a, b, c;
@@ -59,11 +59,11 @@ void solve() {
 	x = k*x;
 	y = k*y;
 
-	for(int i = 0 ; i < 10 ; i++){
+	for(int i = 0 ; i < 20 ; i++){
 		cout<<x<<sp<<y<<el;
-		// a*x + b*y = c => a*(x+b) + b*(y-a) = c
-		x = x + b;
-		y = y - a;
+		// a*x + b*y = c => a*(x+b/g) + b*(y-a/g) = c
+		x = x + b/g;
+		y = y - a/g;
 	}
 
 	cout<<x<<sp<<y;
@@ -76,14 +76,24 @@ void solve() {
 - output: X , y values
 ```txt
 -29 29
+-26 27
+-23 25
 -20 23
+-17 21
+-14 19
 -11 17
+-8 15
+-5 13
 -2 11
+1 9
+4 7
 7 5
+10 3
+13 1
 16 -1
+19 -3
+22 -5
 25 -7
-34 -13
-43 -19
-52 -25
-61 -31
+28 -9
+31 -11
 ```
