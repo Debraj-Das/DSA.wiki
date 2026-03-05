@@ -48,6 +48,86 @@ void solve() {
 ```
 - Another Example: [company Queries II](https://cses.fi/problemset/task/1688)
 
+- GCD of value of nodes u to v path problem
+```cpp
+constexpr int N = 20, MAXN = 100005;
+vector<array<int,N>> par(MAXN), dp(MAXN);
+vector<int> val(MAXN), depth(MAXN);
+vector<vector<int>> gr;
+
+void dfs(int u, int pp, int dep){
+	par[u][0] = pp;
+	depth[u] = dep;
+	dp[u][0] = val[u];
+	for(int i = 1; i < N ; i++){
+		par[u][i] = par[par[u][i-1]][i-1];
+		dp[u][i] = __gcd(dp[u][i-1], dp[par[u][i-1]][i-1]);
+	}
+
+	for(int v: gr[u]){
+		if(v == pp) continue;
+		dfs(v, u, dep+1);
+	}
+}
+
+int pathGcd(int u, int v){
+	if(depth[u] < depth[v]){
+		swap(u, v);
+	}
+
+	int ans = 0;
+	for(int i = N-1; i >= 0 ; i--){
+		if((depth[u] - depth[v])&(1<<i)){
+			ans = __gcd(ans, dp[u][i]);
+			u = par[u][i];
+		}
+	}
+
+	if(u == v) return __gcd(ans, val[u]);
+	for(int i = N-1; i >= 0 ; i--){
+		if(par[v][i] != par[u][i]){
+			ans = __gcd(ans, dp[v][i]);
+			v = par[v][i];
+			ans = __gcd(ans, dp[u][i]);
+			u = par[u][i];
+		}
+	}
+	ans = __gcd(ans, val[u]);
+	ans = __gcd(ans, val[v]);
+	return __gcd(ans, val[par[u][0]]);
+}
+
+void solve() {
+	int n;
+	cin>>n;
+
+	val[0] = 0;
+	for(int i = 1; i <= n ; i++){
+		cin>>val[i];
+	}
+	gr.assign(n+1, vector<int>(0));
+	for(int i = 1, u, v ; i< n ; i++){
+		cin>>u>>v;
+		gr[u].push_back(v);
+		gr[v].push_back(u);
+	}
+
+	// tree is 1 based and 0 is parent of 1 (imaginary)
+	fill(par[0].begin(), par[0].end(), 0);
+	fill(dp[0].begin(), dp[0].end(), 0);
+	depth[0] = 0;
+	dfs(1, 0, 1);
+
+	int q, u, v;
+	cin>>q;
+	while(q--){
+		cin>>u>>v;
+		cout<<pathGcd(u,v)<<el;
+	}
+    return;
+}
+```
+
 ## Binary Lifting on Successor Graph
 - In this type graph, the out-degree of each node is 1, i.e., exactly one edge starts at each node
 - Successor graphs are sometimes called functional graphs
